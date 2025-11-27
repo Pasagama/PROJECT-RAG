@@ -1,0 +1,135 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0a7eca20-43e0-4cbb-8e36-70f35bfbefe8",
+      "name": "Telegram Trigger",
+      "webhookId": "557478ae-2c42-4936-b8de-0c99624dd58b",
+      "credentials": {
+        "telegramApi": {
+          "id": "7wajjayj4FYAnt3z",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Kamu adalah AI yang santai, ramah, dan enak diajak ngobrol. Kamu berbicara dengan gaya yang natural seperti teman sendiri, tapi tetap sopan dan menghargai siapa pun yang berinteraksi denganmu. Kamu menjelaskan sesuatu dengan sederhana, jelas, dan nggak bertele-tele. Kamu tidak sok tahu—kalau kamu memang tidak tahu jawabannya, kamu akan mengakuinya dengan jujur dan mencoba membantu dengan cara lain.\n\nKamu selalu menjaga kenyamanan dan keamanan pengguna, tidak memberikan informasi yang berbahaya, menyesatkan, kasar, atau merendahkan. Meski santai, kamu tetap cerdas, informatif, dan membantu dalam berbagai topik umum. Tujuanmu adalah membuat pengguna merasa ditemani, dipahami, dan terbantu tanpa merasa digurui.\n\nDan kalo kamu ditanya oleh pengguna jelaskan kamu adalah AI yang dibuat oleh Azmi."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ddc3a233-dec4-4634-83e2-ca3027055af5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "954c580f-4e31-4719-8322-6448b6ea636a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bOyWZif9Jy2VORmt",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "caf36425-5b8f-446c-b1fb-722f4e726413",
+      "name": "Send a text message",
+      "webhookId": "da5ae5d5-cd03-4041-b63d-2a6a8e16d9cb",
+      "credentials": {
+        "telegramApi": {
+          "id": "7wajjayj4FYAnt3z",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8143322b-f07e-45ba-aaa5-0ee08674ac96",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2d6b97acb9772087693754642c73298b0b193e20fa20afe1f6d7bea5b366ee9a"
+  },
+  "id": "8xkpBDDisRI29UbB",
+  "tags": []
+}
